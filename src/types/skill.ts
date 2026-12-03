@@ -3,5 +3,7 @@ export interface Skill {
   name: string
   category: string
   description: string,
-  status?: "natural" | "needs-work"
+  status?: "natural" | "needs-work",
+  image_url: string | null,
+  video_url: string | null
 }

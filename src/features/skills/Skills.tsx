@@ -8,6 +8,7 @@ const Skills = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
+  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
 
   const filteredSkills = skills.filter((skill: Skill) =>
     `${skill.name} ${skill.category}`
@@ -105,29 +106,61 @@ const Skills = () => {
                       key={skill.id}
                       className="flex items-center gap-4 py-4"
                     >
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-medium text-white">
-                            {skill.name}
-                          </h3>
-                          {skill.status && (
-                            <span
-                              className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                                skill.status === "natural"
-                                  ? "bg-green-500/15 text-green-400"
-                                  : "bg-orange-500/15 text-orange-400"
-                              }`}
-                            >
-                              {skill.status === "natural"
-                                ? "Natural"
-                                : "Needs work"}
-                            </span>
-                          )}
-                        </div>
+                      <div className="flex w-full items-center gap-4">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-medium text-white">
+                              {skill.name}
+                            </h3>
+                            {skill.status && (
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+                                  skill.status === "natural"
+                                    ? "bg-green-500/15 text-green-400"
+                                    : "bg-orange-500/15 text-orange-400"
+                                }`}
+                              >
+                                {skill.status === "natural"
+                                  ? "Natural"
+                                  : "Needs work"}
+                              </span>
+                            )}
+                          </div>
 
-                        <p className="mt-1 text-sm text-slate-400">
-                          {skill.description}
-                        </p>
+                          <p className="mt-1 text-sm text-slate-400">
+                            {skill.description}
+                          </p>
+                        </div>
+                        {(skill.image_url || skill.video_url) && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedSkill(skill)}
+                            className="ml-auto shrink-0"
+                            aria-label={`View ${skill.name} technique`}
+                          >
+                            <div className="relative">
+                              <img
+                                src={
+                                  skill.video_url?.includes(
+                                    "youtube.com/watch?v=",
+                                  )
+                                    ? `https://img.youtube.com/vi/${skill.video_url.split("v=")[1]?.split("&")[0]}/hqdefault.jpg`
+                                    : (skill.image_url ?? "")
+                                }
+                                alt={skill.name}
+                                className="h-24 w-24 rounded-lg object-cover"
+                              />
+
+                              {skill.video_url && (
+                                <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-black/30">
+                                  <span className="rounded-full bg-black/60 p-2 text-white">
+                                    ▶
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          </button>
+                        )}
                       </div>
                     </article>
                   ))}
@@ -206,6 +239,50 @@ const Skills = () => {
                 Create Skill
               </button>
             </div>
+          </div>
+        </div>
+      )}
+      {selectedSkill && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setSelectedSkill(null)}
+        >
+          <div
+            className="w-full max-w-2xl rounded-xl bg-slate-900 p-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-semibold text-white">
+                {selectedSkill.name}
+              </h2>
+
+              <button
+                type="button"
+                onClick={() => setSelectedSkill(null)}
+                className="text-slate-400 hover:text-white"
+              >
+                ✕
+              </button>
+            </div>
+
+            {selectedSkill.video_url ? (
+              <video
+                src={selectedSkill.video_url}
+                controls
+                autoPlay
+                className="w-full rounded-lg"
+              />
+            ) : selectedSkill.image_url ? (
+              <img
+                src={selectedSkill.image_url}
+                alt={selectedSkill.name}
+                className="max-h-[70vh] w-full rounded-lg object-contain"
+              />
+            ) : null}
+
+            <p className="mt-4 text-sm text-slate-400">
+              {selectedSkill.description}
+            </p>
           </div>
         </div>
       )}
