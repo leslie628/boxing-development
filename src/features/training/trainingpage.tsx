@@ -7,7 +7,7 @@ import { useTraining } from "../../hooks/useTraining";
 import AssessmentRadio from "../../components/ui/AssessmentRadio";
 import { History } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import "../../index.css"
+import "../../index.css";
 //import {skills} from "../../data/skills";
 type AssessmentStatus = "natural" | "needs-work";
 const initialFormData: TrainingFormData = {
@@ -241,76 +241,86 @@ const TrainingPage = () => {
             </div>
           </fieldset>
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2 ">
-          {formData.skillsPractised.length > 0 && (
-            <div className="mt-6">
-              <h3 className="mb-3 text-sm font-semibold text-slate-200">
-                Optional skill assessment
-              </h3>
+            {formData.skillsPractised.length > 0 && (
+              <div className="mt-6">
+                <h3 className="mb-3 text-sm font-semibold text-slate-200">
+                  Optional skill assessment
+                </h3>
 
-              <div className="max-h-64 space-y-3 thin-scrollbar overflow-y-auto pr-2">
-                {skills
-                  .filter((skill) =>
-                    formData.skillsPractised.includes(skill.id),
-                  )
-                  .map((skill) => (
-                    <div
-                      key={skill.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-800 p-3"
-                    >
-                      <span className="text-sm text-slate-300">
-                        {skill.name}
-                      </span>
+                <div className="max-h-64 space-y-3 thin-scrollbar overflow-y-auto pr-2">
+                  {skills
+                    .filter((skill) =>
+                      formData.skillsPractised.includes(skill.id),
+                    )
+                    .map((skill) => (
+                      <div
+                        key={skill.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-800 p-3"
+                      >
+                        <span className="text-sm text-slate-300">
+                          {skill.name}
+                        </span>
 
-                      <AssessmentRadio
-                        name={`skill-${skill.id}`}
-                        value={skillAssessments[skill.id] ?? null}
-                        onChange={(status) =>
-                          setSkillAssessments((prev) => ({
-                            ...prev,
-                            [skill.id]: status,
-                          }))
-                        }
-                      />
-                    </div>
-                  ))}
+                        <AssessmentRadio
+                          name={`skill-${skill.id}`}
+                          value={skillAssessments[skill.id] ?? null}
+                          onChange={(status) =>
+                            setSkillAssessments((prev) => ({
+                              ...prev,
+                              [skill.id]: status,
+                            }))
+                          }
+                        />
+                      </div>
+                    ))}
+                </div>
               </div>
-            </div>
-          )}
-          {formData.combinationsPractised.length > 0 && (
-            <div className="mt-6">
-              <h3 className="mb-3 text-sm font-semibold text-slate-200">
-                Optional combination assessment
-              </h3>
+            )}
+            {formData.combinationsPractised.length > 0 && (
+              <div className="mt-6">
+                <h3 className="mb-3 text-sm font-semibold text-slate-200">
+                  Optional combination assessment
+                </h3>
 
-              <div className="max-h-64 space-y-3 thin-scrollbar overflow-y-auto pr-2">
-                {combinations
-                  .filter((combination) =>
-                    formData.combinationsPractised.includes(combination.id),
-                  )
-                  .map((combination) => (
-                    <div
-                      key={combination.id}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-800 p-3"
-                    >
-                      <span className="text-sm text-slate-300">
-                        {combination.name}
-                      </span>
-
-                      <AssessmentRadio
-                        name={`combination-${combination.id}`}
-                        value={combinationAssessments[combination.id] ?? null}
-                        onChange={(status) =>
-                          setCombinationAssessments((prev) => ({
-                            ...prev,
-                            [combination.id]: status,
-                          }))
-                        }
-                      />
-                    </div>
-                  ))}
+                <div className="max-h-64 space-y-3 thin-scrollbar overflow-y-auto pr-2">
+                  {combinations
+                    .filter((combination) =>
+                      formData.combinationsPractised.includes(combination.id),
+                    )
+                    .map((combination) => (
+                      <div
+                        key={combination.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-800 p-3"
+                      >
+                        <div className="flex flex-col">
+                        <span className="text-sm text-slate-300">
+                          {combination.name}
+                        </span>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {combination.skillIds
+                            .map(
+                              (skillId) =>
+                                skills.find((skill) => skill.id === skillId)
+                                  ?.name ?? skillId,
+                            )
+                            .join(" -> ")}
+                        </p>
+                        </div>
+                        <AssessmentRadio
+                          name={`combination-${combination.id}`}
+                          value={combinationAssessments[combination.id] ?? null}
+                          onChange={(status) =>
+                            setCombinationAssessments((prev) => ({
+                              ...prev,
+                              [combination.id]: status,
+                            }))
+                          }
+                        />
+                      </div>
+                    ))}
+                </div>
               </div>
-            </div>
-          )}
+            )}
           </div>
           <div>
             <label
