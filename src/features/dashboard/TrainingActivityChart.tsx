@@ -6,6 +6,7 @@ export function TrainingActivityChart({
   trainingData,
 }: TrainingActivityChartProps) {
   const today = new Date();
+  let totalMinutes = 0;
   const weeks: { label: string; dateRange: string; minutes: number }[] = [];
 
   for (let i = 5; i >= 0; i--) {
@@ -27,7 +28,10 @@ export function TrainingActivityChart({
     }, 0);
 
     weeks.push({
-      label: `Week ${6 - i}`,
+      label: weekStart.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+      }),
       dateRange: `${weekStart.toLocaleDateString("en-GB", {
         day: "numeric",
         month: "short",
@@ -38,8 +42,9 @@ export function TrainingActivityChart({
       })}`,
       minutes,
     });
+    totalMinutes = weeks.reduce((total, week) => total + week.minutes, 0);
   }
-
+  const averageMinutes = Math.round(totalMinutes / 6);
   const maxMinutes = Math.max(...weeks.map((week) => week.minutes), 1);
 
   return (
@@ -50,11 +55,26 @@ export function TrainingActivityChart({
           Training time over the last six weeks
         </p>
       </div>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="rounded-lg border border-slate-800 bg-slate-900 p-4">
+          <p className="text-sm text-slate-400">6-week total</p>
+          <p className="mt-1 text-2xl font-semibold text-white">
+            {totalMinutes} min
+          </p>
+        </div>
 
-      <div className="flex h-48 items-end justify-between gap-3">
+        <div className="rounded-lg border border-slate-800 bg-slate-900 p-4">
+          <p className="text-sm text-slate-400">Weekly average</p>
+          <p className="mt-1 text-2xl font-semibold text-white">
+            {averageMinutes} min
+          </p>
+        </div>
+      </div>
+      <div className="mt-6 flex h-48 items-end justify-between gap-3">
         {weeks.map((week) => (
           <div
-            key={week.label} title={`${week.dateRange}`}
+            key={week.label}
+            title={`${week.dateRange}: ${week.minutes} minutes`}
             className="flex h-full flex-1 flex-col items-center cursor-pointer justify-end gap-2"
           >
             <span className="text-xs text-slate-400">{week.minutes}m</span>
