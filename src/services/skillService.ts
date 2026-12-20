@@ -1,8 +1,8 @@
+import { API_BASE_URL } from '../config/api';
 import type { CreateSkillRequest } from '../types/createSkillRequest'
 import type { Skill } from '../types/skill'
-
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
-const skillUrl=`${API_URL}/api/skills`;
+  
+const skillUrl=`${API_BASE_URL}/skills`;
 
 export const getSkills = async (): Promise<Skill[]> => {
   const response = await fetch(skillUrl)

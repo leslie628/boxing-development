@@ -1,10 +1,11 @@
+import { API_BASE_URL } from '../config/api';
 import type { ApiTrainingSession, Training } from '../types/Training';
 import type { CreateTrainingSessionRequest } from '../types/Training';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
+const trainingUrl=`${API_BASE_URL}/training`;
 
 export const getTrainingSessions = async (): Promise<Training[]> => {
-  const response = await fetch(`${API_URL}/api/training`)
+  const response = await fetch(`${trainingUrl}`)
 
   if (!response.ok) {
     throw new Error('Failed to fetch training sessions')
@@ -26,7 +27,7 @@ export const getTrainingSessions = async (): Promise<Training[]> => {
 export const createTrainingSession = async (
   data: CreateTrainingSessionRequest,
 ): Promise<Training> => {
-  const response = await fetch(`${API_URL}/api/training`, {
+  const response = await fetch(`${trainingUrl}`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

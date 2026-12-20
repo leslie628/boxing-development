@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Skill } from "../../types/skill";
 import { useSkills } from "../../hooks/useSkills";
+import { getVideoEmbedUrl } from "../../utils/VideoUtils";
 const Skills = () => {
   const [search, setSearch] = useState("");
   const { skills, loading: skillsLoading, createNewSkill } = useSkills();
@@ -266,12 +267,17 @@ const Skills = () => {
             </div>
 
             {selectedSkill.video_url ? (
-              <video
-                src={selectedSkill.video_url}
-                controls
-                autoPlay
-                className="w-full rounded-lg"
-              />
+              getVideoEmbedUrl(selectedSkill.video_url) ? (
+                <iframe
+                  src={getVideoEmbedUrl(selectedSkill.video_url)!}
+                  title={`${selectedSkill.name} demonstration`}
+                  className="aspect-video w-full rounded-lg"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <p className="text-sm text-slate-400">Unsupported video URL.</p>
+              )
             ) : selectedSkill.image_url ? (
               <img
                 src={selectedSkill.image_url}
